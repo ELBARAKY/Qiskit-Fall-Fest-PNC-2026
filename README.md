@@ -40,7 +40,7 @@ $$U(\gamma_\ell, \beta_\ell, \phi_\ell) = U_M(\beta_\ell)\, U_{\text{TW}}(\phi_\
 ## Mathematical & Circuit Architecture
 
 1. **Initial Superposition:** Prepares an equal superposition $\vert{}\psi_0\rangle = H^{\otimes n}\vert{}0\rangle^{\otimes n}$ across the $n$ qubits encoding candidate routing plans.
-2. **Cost / Penalty Phase Evolution ($U_C$):** Applies diagonal phase shifts proportional to the penalized classical cost $c(x) = \text{dist}(x) + 100 \cdot \text{viol}_{\text{cap}}(x)^2 + 100 \cdot \text{viol}_{\text{tw}}(x)$.
+2. **Cost / Penalty Phase Evolution ($U_C$):** Applies diagonal phase shifts proportional to the penalized classical cost $$c(x) = \text{dist}(x) + 100 \cdot \text{viol}_{\text{cap}}(x)^2 + 100 \cdot \text{viol}_{\text{tw}}(x)$$.
 3. **Time-Window Phase Oracle ($U_{\text{TW}}$):** Shifts the relative phase by $e^{i\phi_\ell}$ on time-window-compliant states (distinct from full Grover search, which repeats the exact diffusion operator $2\vert{}s\rangle\langle s\vert{} - I$).
 4. **Mixer Operator ($U_M$):** Applies $R_X(2\beta_\ell)$ rotations to mix amplitudes and convert relative phase shifts into constructive/destructive interference.
 5. **Hybrid Classical–Quantum Loop:** Evaluates expected cost $\langle \hat{H}_C \rangle = \sum_x P(x)c(x)$ (via exact `Statevector` simulation on small instances), optimizes $(\boldsymbol{\gamma}, \boldsymbol{\beta}, \boldsymbol{\phi})$ classically (grid search followed by `Powell` optimization with a target-state bonus on `|01>`), and decodes/verifies candidate routes classically.
