@@ -39,9 +39,9 @@ $$U(\gamma_\ell, \beta_\ell, \phi_\ell) = U_M(\beta_\ell)\, U_{\text{TW}}(\phi_\
 
 ## Mathematical & Circuit Architecture
 
-1. **Initial Superposition:** Prepares an equal superposition $|\psi_0\rangle = H^{\otimes n}|0\rangle^{\otimes n}$ across the $n$ qubits encoding candidate routing plans.
+1. **Initial Superposition:** Prepares an equal superposition $\vert{}\psi_0\rangle = H^{\otimes n}\vert{}0\rangle^{\otimes n}$ across the $n$ qubits encoding candidate routing plans.
 2. **Cost / Penalty Phase Evolution ($U_C$):** Applies diagonal phase shifts proportional to the penalized classical cost $c(x) = \text{dist}(x) + 100 \cdot \text{viol}_{\text{cap}}(x)^2 + 100 \cdot \text{viol}_{\text{tw}}(x)$.
-3. **Time-Window Phase Oracle ($U_{\text{TW}}$):** Shifts the relative phase by $e^{i\phi_\ell}$ on time-window-compliant states (distinct from full Grover search, which repeats the exact diffusion operator $2|s\rangle\langle s| - I$).
+3. **Time-Window Phase Oracle ($U_{\text{TW}}$):** Shifts the relative phase by $e^{i\phi_\ell}$ on time-window-compliant states (distinct from full Grover search, which repeats the exact diffusion operator $2\vert{}s\rangle\langle s\vert{} - I$).
 4. **Mixer Operator ($U_M$):** Applies $R_X(2\beta_\ell)$ rotations to mix amplitudes and convert relative phase shifts into constructive/destructive interference.
 5. **Hybrid Classical–Quantum Loop:** Evaluates expected cost $\langle \hat{H}_C \rangle = \sum_x P(x)c(x)$ (via exact `Statevector` simulation on small instances), optimizes $(\boldsymbol{\gamma}, \boldsymbol{\beta}, \boldsymbol{\phi})$ classically (grid search followed by `Powell` optimization with a target-state bonus on `|01>`), and decodes/verifies candidate routes classically.
 
@@ -49,9 +49,24 @@ $$U(\gamma_\ell, \beta_\ell, \phi_\ell) = U_M(\beta_\ell)\, U_{\text{TW}}(\phi_\
 
 ## Test Instance & Experimental Results
 
-The notebook evaluates a **4-node** instance (`0` = depot, `1, 2, 3` = clients) with **2 vehicles** (`V0`, `V1`) of capacity $Q = 3$ and unit speed, client demands $q_1 = 2, q_2 = 2, q_3 = 1$, and time windows $[0, 4]$, $[0, 3]$, and $[2, 6]$. Four candidate plans are mapped onto **2 qubits** $|q_1 q_0\rangle$:
+The notebook evaluates a **4-node** instance (`0` = depot, `1, 2, 3` = clients) with **2 vehicles** (`V0`, `V1`) of capacity $Q = 3$ and unit speed, client demands $q_1 = 2, q_2 = 2, q_3 = 1$, and time windows $[0, 4]$, $[0, 3]$, and $[2, 6]$. Four candidate plans are mapped onto **2 qubits** $\vert{}q_1 q_0\rangle$:
 
 | State | Route V0 | Route V1 | Distance | Cap. Viol. | TW Viol. | Feasible | Penalized Cost |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `\|00>` | `[0, 1, 2, 0]` | `[0, 3, 0]` | `12.0` | `1` | `1` | No | `212.0` |
-| `\|01>` | `[0, 1, 0]` | `[0, 2, 3, 0]` | `12
+| `\|01>` | `[0, 1, 0]` | `[0, 2, 3, 0]` | `12.0` | `0` | `0` | **Yes** | **`12.0` (Optimum)** |
+| `\|10>` | `[0, 2, 1, 0]` | `[0, 3, 0]` | `12.0` | `1` | `0` | No | `112.0` |
+| `\|11>` | `[0, 3, 1, 0]` | `[0, 2, 0]` | `12.0` | `0` | `1` | No | `112.0` |
+
+- **Single Layer ($p = 1$, 2,000-point grid search):** Best parameters `gamma = 0.992`, `beta = 0.579`, `phi_tw = 0.785`, yielding an expected cost of `62.1423`.
+- **Two Layers ($p = 2$, coarse grid + `Powell` refinement with bonus `25.0` on `|01>`):** `gammas = [3.44, 3.818]`, `betas = [0.801, 0.796]`, `phis_tw = [0.041, 6.229]`, achieving an expected cost of `12.1330` and $P(\Vert{}01\rangle) = 0.9990$.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md        # Project documentation
+├── 1.png            # Conceptual CVRPTW diagram referenced in the notebook
+└── *.ipynb          # Qiskit notebook (classical ground truth, p=1 and p=2 circuits, Matplotlib plots)
