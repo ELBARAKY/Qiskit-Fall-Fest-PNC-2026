@@ -17,10 +17,6 @@ Developed for **Qiskit Fall Fest PNC 2026 | Quantum Computing Hackathon**.
 - [Mathematical & Circuit Architecture](#mathematical--circuit-architecture)
 - [Test Instance & Experimental Results](#test-instance--experimental-results)
 - [Repository Structure](#repository-structure)
-- [Installation & Usage](#installation--usage)
-- [Limitations & Future Work](#limitations--future-work)
-- [License & Context](#license--context)
-
 ---
 
 ## Overview
