@@ -22,7 +22,7 @@ Standard penalty-only QAOA formulations fold all constraints into a single scala
 $$U(\gamma_\ell, \beta_\ell, \phi_\ell) = U_M(\beta_\ell)\, U_{\text{TW}}(\phi_\ell)\, U_C(\gamma_\ell)$$
 
 * **Cost / Penalty Operator ($U_C(\gamma_\ell) = e^{-i\gamma_\ell \hat{H}_C}$):** Encodes route distance and capacity/time-window penalties in the computational basis.
-* **Grover-Style Time-Window Oracle ($U_{\text{TW}}(\phi_\ell)$):** Applies a targeted relative phase shift $e^{i\phi_\ell}$ to time-window-compliant routing plans.
+* **Grover-Style Time-Window Oracle ($U_{TW}(\phi_\ell)$):** Applies a targeted relative phase shift $e^{i\phi_\ell}$ to time-window-compliant routing plans.
 * **Transverse-Field Mixer ($U_M(\beta_\ell) = e^{-i\beta_\ell \hat{H}_B}$):** Uses $R_X(2\beta_\ell)$ rotations to convert phase contrast into constructive interference on feasible, low-cost routes.
 
 ---
