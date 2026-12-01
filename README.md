@@ -32,7 +32,7 @@ Standard penalty-only QAOA formulations fold all constraints into a single scala
 $$U(\gamma_\ell, \beta_\ell, \phi_\ell) = U_M(\beta_\ell)\, U_{\text{TW}}(\phi_\ell)\, U_C(\gamma_\ell)$$
 
 - **Cost / Penalty Operator ($U_C(\gamma_\ell) = e^{-i\gamma_\ell \hat{H}_C}$):** Encodes route distance and capacity/time-window penalties in the computational basis.
-- **Grover-Style Time-Window Oracle ($$U_{\text{TW}}(\phi_\ell)$$):** Applies a targeted relative phase shift $e^{i\phi_\ell}$ to time-window-compliant routing plans.
+- **Grover-Style Time-Window Oracle ($U_{\text{TW}}(\phi_\ell)$):** Applies a targeted relative phase shift $e^{i\phi_\ell}$ to time-window-compliant routing plans.
 - **Transverse-Field Mixer ($U_M(\beta_\ell) = e^{-i\beta_\ell \hat{H}_B}$):** Uses $R_X(2\beta_\ell)$ rotations to convert phase contrast into constructive interference on feasible, low-cost routes.
 
 ---
@@ -41,9 +41,9 @@ $$U(\gamma_\ell, \beta_\ell, \phi_\ell) = U_M(\beta_\ell)\, U_{\text{TW}}(\phi_\
 
 1. **Initial Superposition:** Prepares an equal superposition $\vert{}\psi_0\rangle = H^{\otimes n}\vert{}0\rangle^{\otimes n}$ across the $n$ qubits encoding candidate routing plans.
 2. **Cost / Penalty Phase Evolution ($U_C$):** Applies diagonal phase shifts $e^{-i\gamma_\ell c(x)}$ proportional to the penalized classical cost $c(x) = \text{dist}(x) + 100 \cdot \text{viol}_{\text{cap}}(x)^2 + 100 \cdot \text{viol}_{\text{tw}}(x)$.
-4. **Time-Window Phase Oracle ($U_{\text{TW}}$):** Shifts the relative phase by $e^{i\phi_\ell}$ on time-window-compliant states (distinct from full Grover search, which repeats the exact diffusion operator $2\vert{}s\rangle\langle s\vert{} - I$).
-5. **Mixer Operator ($U_M$):** Applies $R_X(2\beta_\ell)$ rotations to mix amplitudes and convert relative phase shifts into constructive/destructive interference.
-6. **Hybrid Classical–Quantum Loop:** Evaluates expected cost $\langle \hat{H}_C \rangle = \sum_x P(x)c(x)$ (via exact `Statevector` simulation on small instances), optimizes $(\boldsymbol{\gamma}, \boldsymbol{\beta}, \boldsymbol{\phi})$ classically (grid search followed by `Powell` optimization with a target-state bonus on `|01>`), and decodes/verifies candidate routes classically.
+3. **Time-Window Phase Oracle ($U_{\text{TW}}$):** Shifts the relative phase by $e^{i\phi_\ell}$ on time-window-compliant states (distinct from full Grover search, which repeats the exact diffusion operator $2\vert{}s\rangle\langle s\vert{} - I$).
+4. **Mixer Operator ($U_M$):** Applies $R_X(2\beta_\ell)$ rotations to mix amplitudes and convert relative phase shifts into constructive/destructive interference.
+5. **Hybrid Classical–Quantum Loop:** Evaluates expected cost $\langle \hat{H}_C \rangle = \sum_x P(x)c(x)$ (via exact `Statevector` simulation on small instances), optimizes $(\boldsymbol{\gamma}, \boldsymbol{\beta}, \boldsymbol{\phi})$ classically (grid search followed by `Powell` optimization with a target-state bonus on `|01>`), and decodes/verifies candidate routes classically.
 
 ---
 
@@ -59,7 +59,7 @@ The notebook evaluates a **4-node** instance (`0` = depot, `1, 2, 3` = clients) 
 | `\|11>` | `[0, 3, 1, 0]` | `[0, 2, 0]` | `12.0` | `0` | `1` | No | `112.0` |
 
 - **Single Layer ($p = 1$, 2,000-point grid search):** Best parameters `gamma = 0.992`, `beta = 0.579`, `phi_tw = 0.785`, yielding an expected cost of `62.1423`.
-- **Two Layers ($p = 2$, coarse grid + `Powell` refinement with bonus `25.0` on `|01>`):** `gammas = [3.44, 3.818]`, `betas = [0.801, 0.796]`, `phis_tw = [0.041, 6.229]`, achieving an expected cost of `12.1330` and $P(\Vert{}01\rangle) = 0.9990$.
+- **Two Layers ($p = 2$, coarse grid + `Powell` refinement with bonus `25.0` on `|01>`):** `gammas = [3.44, 3.818]`, `betas = [0.801, 0.796]`, `phis_tw = [0.041, 6.229]`, achieving an expected cost of `12.1330` and $P(\vert{}01\rangle) = 0.9990$.
 
 ---
 
@@ -67,6 +67,6 @@ The notebook evaluates a **4-node** instance (`0` = depot, `1, 2, 3` = clients) 
 
 ```text
 .
-├── README.md        # Project documentation
-├── 1.png            # Conceptual CVRPTW diagram referenced in the notebook
-└── *.ipynb          # Qiskit notebook (classical ground truth, p=1 and p=2 circuits, Matplotlib plots)
+├── README.md                # Project documentation
+├── 1.png                    # Conceptual CVRPTW diagram referenced in the notebook
+└── cvrptw_qaoa_grover.ipynb # Qiskit notebook (classical ground truth, p=1 and p=2 circuits, Matplotlib plots)
