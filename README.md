@@ -9,7 +9,7 @@ A quantum-classical hybrid implementation combining the **Quantum Approximate Op
 
 Developed for **Qiskit Fall Fest PNC 2026 | Quantum Computing Hackathon**.
 
-![CVRPTW Architecture](assets/cvrptw_architecture.png)
+
 
 ---
 
